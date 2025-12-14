@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>栄養価計算ツール</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div class="container">
+    <h1>栄養価計算ツール</h1>
+
+    <div class="section-title">食材リストの管理</div>
+    
+    <div class="alert-message">
+        食材名は、「chicken breast」「apple」のように <b>必ず英語</b> で入力してください。
+    </div>
+    
+    <div id="item-list">
+        </div>
+    <button id="add-item-btn">+ 食材を追加</button>
+
+    <div class="section-title result-section">合計栄養価</div>
+    <div class="result-box">
+        
+        <div class="total-row">
+            <label for="total-calorie">総カロリー (kcal):</label>
+            <input type="text" id="total-calorie" readonly value="0.0">
+        </div>
+        
+        <div class="total-row">
+            <label for="total-protein">総タンパク質 (g):</label>
+            <input type="text" id="total-protein" readonly value="0.0">
+        </div>
+
+        <div class="total-row">
+            <label for="total-fat">総脂質 (g):</label>
+            <input type="text" id="total-fat" readonly value="0.0">
+        </div>
+
+        <div class="total-row">
+            <label for="total-carb">総炭水化物 (g):</label>
+            <input type="text" id="total-carb" readonly value="0.0">
+        </div>
+
+        <p class="note">
+            栄養データはUSDA APIから取得されます。
+        </p>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* ==================================== */
+/* 栄養価計算ツール用スタイル - 最終デザイン */
+/* ==================================== */
+
+/* === カラーパレット === */
+/* メインカラー (ブルー系): #6cbce8 */
+/* アクセントカラー (グリーン系): #90dd9b */
+/* アラートカラー: #ff9999 */
+/* 背景: #ffffff (白) */
+
+body { 
+    /* 修正1: フォントを可愛らしいcursive系に変更 (端末依存) */
+    font-family: 'Avenir Next', 'Hiragino Kaku Gothic ProN', 'Mplus 1p', cursive, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    background-color: #ffffff; 
+}
+.container { 
+    max-width: 800px; 
+    margin: 0 auto; 
+    background-color: #ffffff; 
+    padding: 30px; 
+    box-shadow: none; 
+}
+h1 { 
+    color: #4a4a4a; /* 少し濃いめのグレー */
+    text-align: center; 
+    margin-bottom: 30px; 
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* 🚨 アラートメッセージのスタイル (可愛い赤色) 🚨 */
+.alert-message {
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #ffe6e6; /* 薄いピンク */
+    color: #cc0000; /* 濃い赤 */
+    border: 1px solid #ff9999;
+    border-radius: 8px; /* 角丸を少し大きく */
+    text-align: center;
+    font-size: 0.9em; 
+}
+.alert-message strong {
+    font-weight: bold;
+}
+
+
+/* 食材リスト */
+.section-title { 
+    font-size: 1.3em; 
+    color: #6cbce8; /* メインカラー */
+    border-bottom: 3px solid #6cbce8; /* 線を太く */
+    padding-bottom: 5px; 
+    margin-top: 25px; 
+    margin-bottom: 20px; 
+    font-weight: bold;
+}
+
+/* 修正3: 食材行 (item-row) の強調 */
+.item-row { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; /* 隙間を広げ、見やすく */
+    margin-bottom: 12px; 
+    padding: 10px; 
+    border: 2px solid #dddddd; /* 枠線を太く */
+    border-radius: 10px; /* 角丸を強調 */
+    background-color: #f7f7f7; /* 背景色を薄いグレー */
+    flex-wrap: nowrap; 
+    font-size: 0.9em; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* わずかに影を追加 */
+}
+.item-row input[type="text"], .item-row input[type="number"] { 
+    padding: 6px; 
+    border: 1px solid #ccc; 
+    border-radius: 6px; 
+}
+.item-row input[type="text"] { 
+    flex-grow: 1; 
+    min-width: 100px; 
+}
+.item-row input[type="number"] { 
+    width: 60px; 
+    text-align: center;
+}
+.item-row button { 
+    padding: 6px 10px; 
+    font-size: 0.9em;
+    border-radius: 6px; 
+    font-weight: bold;
+}
+.nutrition-info { 
+    flex-grow: 2; 
+    font-size: 0.9em; 
+    color: #555; 
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+.item-row .fetch-btn { 
+    background-color: #90dd9b; /* アクセントカラー */
+    color: #3a5c3a; 
+}
+.item-row .fetch-btn:hover { background-color: #79c985; }
+.item-row .delete-btn { 
+    background-color: #ff9999; 
+    color: #8c0000; 
+}
+.item-row .delete-btn:hover { background-color: #ff7f7f; }
+
+
+/* 結果表示 (合計栄養価) */
+.result-section {
+    margin-top: 40px !important;
+}
+.result-box { 
+    background-color: #e6f7ff; /* 薄いブルー */
+    padding: 15px; 
+    border: 2px solid #6cbce8; /* メインカラーの枠線 */
+    border-radius: 12px; 
+}
+.total-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 5px; 
+    font-weight: bold; 
+    font-size: 1em; /* 合計部分は少し大きく */
+    padding-left: 5px;
+    padding-right: 5px;
+}
+.total-row label { 
+    flex-grow: 1; 
+    color: #4a4a4a; /* 濃いグレー */
+    white-space: nowrap;
+}
+.total-row input { 
+    width: 80px; 
+    padding: 3px; 
+    border: 2px solid #6cbce8; /* メインカラーの枠線 */
+    border-radius: 6px; 
+    background-color: #ffffff; 
+    text-align: right; 
+    font-size: 1em; 
+    font-weight: bold; 
+}
+
+/* ボタン */
+#add-item-btn { 
+    display: block; 
+    width: 100%; 
+    padding: 10px; /* パディングを少し戻す */
+    font-size: 1em;
+    background-color: #6cbce8; /* メインカラー */
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    margin-top: 15px; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+    font-weight: bold;
+}
+#add-item-btn:hover { background-color: #55a8d4; }
+.note {
+    font-size: 0.8em; 
+    color: #666; 
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 600px) {
+    .item-row { flex-wrap: wrap; }
+    .item-row input[type="text"], .item-row input[type="number"] { width: 100%; margin-bottom: 5px; }
+    .nutrition-info { min-width: 100%; margin-top: 5px; }
+    .total-row { flex-direction: column; align-items: flex-start; }
+    .total-row label { margin-bottom: 3px; }
+    .total-row input { width: 100%; }
+}
